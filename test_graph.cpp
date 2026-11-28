@@ -32,7 +32,7 @@ int main() {
 	graph.bfsReachable("library");
 
 	//test an isolated building
-	std::cout << "\n---- BFS from Discovery ----\n";
+	std::cout << "\n---- BFS from iscovery ----\n";
 	graph.bfsReachable("Discovery");
 
 	// test for loading buildings from a file
@@ -50,15 +50,15 @@ int main() {
 	fileGraph.bfsReachable("Library");
 
 	//testing for BFS from an isolated buildin
-	std::cout << "\n--- BFS from Observatory ---\n";
+	std::cout << "\n--- BFS from observatory ---\n";
 	fileGraph.bfsReachable("Observatory");
 
 	// testing for BFS from a building that doesnt exist
-	std::cout << "\n---- BFS from Unknown Building ----\n";
+	std::cout << "\n---- BFS from unknown building ----\n";
 	fileGraph.bfsReachable("Fake Building");
 
 	// testing for BFS with lowercase input
-	std::cout << "\n---- BFS with Lowercase Name ----\n";
+	std::cout << "\n---- BFS with lowercase name ----\n";
 	fileGraph.bfsReachable("library");
 
 
@@ -88,7 +88,7 @@ int main() {
 	std::cout << "\nLibrary to Gym\n";
 	fileGraph.shortestRoute("Library", "Gym");
 
-	std::cout << "\nLibrary to Library\n";
+	std::cout << "\nliibrary to Library\n";
 	fileGraph.shortestRoute("Library", "Library");
 
 	std::cout << "\nLibrary to Observatory\n";
@@ -120,7 +120,7 @@ int main() {
 	std::cout << "\ntie breaking graph\n";
 	tieGraph.connectivityReport();
 
-	std::cout << "\nEmpty graph\n";
+	std::cout << "\nempty graph\n";
 	CampusGraph emptyGraph;
 	emptyGraph.connectivityReport();
 
