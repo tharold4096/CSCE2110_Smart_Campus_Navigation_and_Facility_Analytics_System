@@ -409,4 +409,45 @@ void CampusGraph::loadBuildings(const std::string& filename) {
 			}
 		}
 		std::cout << "\n";
+		//find isolated buildings
+		std::cout << "isolated buildings: ";
+		bool foundIsolated = false;
+
+		for (const Building& building : buildings) {
+			if (building.neighbors.empty()) {
+				std::cout << building.name << " ";
+				foundIsolated = true;
+			}
+		}
+
+		if (!foundIsolated) {
+			std::cout << "none";
+		}
+		std::cout << "\n";
+
+		//Count connected components
+		std::vector<bool> visited(buildings.size(), false);
+		int components = 0;
+
+		for (size_t i = 0; i < buildings.size(); i++) {
+			if (!visited[i]) {
+				components++;
+				std::queue<int> q;
+				q.push(static_cast<int>(i));
+				visited[i] = true;
+
+				while (!q.empty()) {
+					int current = q.front();
+					q.pop();
+
+				for (int neighbor : buildings[current].neighbors) {
+					if (!visited[neighbor]) {
+						visited[neighbor] = true;
+						q.push(neighbor);
+					}
+				}
+			}
+		}
+	}
+	std::cout << "Connected components: " << components << "\n";
 	}

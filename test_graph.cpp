@@ -111,6 +111,18 @@ int main() {
 
 	tieGraph.shortestRoute("A", "D");
 
+	//testing graph connectivity report
+	std::cout << "\n--- Connectivity Report Tests ---\n";
+
+	std::cout << "\nOriginal campus graph\n";
+	fileGraph.connectivityReport();
+
+	std::cout << "\ntie breaking graph\n";
+	tieGraph.connectivityReport();
+
+	std::cout << "\nEmpty graph\n";
+	CampusGraph emptyGraph;
+	emptyGraph.connectivityReport();
 
 	return 0;
 }
