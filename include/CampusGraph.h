@@ -52,6 +52,9 @@ public:
 	void shortestRoute(const std::string& start,
 	const std::string& destination) const;
 
+
+	void connectivityReport() const;
+
 };
 
 

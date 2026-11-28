@@ -337,7 +337,7 @@ void CampusGraph::loadBuildings(const std::string& filename) {
 		std::vector<int> parent(buildings.size(), -1);
 		q.push(startIndex);
 		visited[startIndex] = true;
-		
+
 		//explore building with BFS
 		while (!q.empty()) {
 			int current = q.front();
@@ -376,5 +376,37 @@ void CampusGraph::loadBuildings(const std::string& filename) {
 		for (int index : path) {
 			std::cout << buildings[index].name << "\n";
 		}
-		std::cout << "Number of connections: " << path.size() - 1 << "\n";
+			std::cout << "Number of connections: " << path.size() - 1 << "\n";
+		}
+
+
+
+		//displays graph connect info
+		void CampusGraph::connectivityReport() const {
+			std::cout << "Total buildings: " << buildings.size() << "\n";
+			std::cout << "Total connections: " << connectionCount << "\n";
+			if (buildings.empty()) {
+				std::cout << "No buildings available\n";
+				std::cout << "Connected components: 0\n";
+				return;
+			}
+
+		//find highest degree
+		size_t maxDegree = 0;
+		for (const Building& building : buildings) {
+			if (building.neighbors.size() > maxDegree) {
+				maxDegree = building.neighbors.size();
+			}
+		}
+
+
+		//display building with the highest degree
+		std::cout << "Highest degree (" << maxDegree << "): ";
+
+		for (const Building& building : buildings) {
+			if (building.neighbors.size() == maxDegree) {
+				std::cout << building.name << " ";
+			}
+		}
+		std::cout << "\n";
 	}
