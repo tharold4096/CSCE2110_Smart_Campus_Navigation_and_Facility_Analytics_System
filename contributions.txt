@@ -50,6 +50,8 @@ I worked on the basic file loading first, copying over the file utils in order t
 
 Milestone 2:
 I worked on the facility searching by ID portion, and the additionally the category reporting for facilities. I made sure to sort the categories approprately and use my data loading functions to trim and clean the data. During hash collision testing some source code got into the actual test data folder, which caused a ton of failed tests and compiler errors that I had to sort through and trace the issue. The issue was load_facilities, which had some incorrect code from a different function accidentally pasted into it. Once I cleared that, I was able to restore the empy filed and ID-format checks it had before, and fixed the hash table insert call to its correct single arguement form before running the tests again.
+Review Adrian's merge compatability alongside Roshan, review in pull description. 
+
 Adrian Ochoa
 I worked on the Campus Graph portion of the project. I created the CampusGraph class to store buildings and their connections using an adjacency list. I implemented BFS to find reachable buildings and their distances. I also added file loading, graph statistics, and tested the program with valid and invalid data to make sure everything worked correctly.
 
