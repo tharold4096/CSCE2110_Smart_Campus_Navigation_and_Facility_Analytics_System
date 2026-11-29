@@ -37,6 +37,8 @@ void print_menu()
     cout << "=======Campus Facilities Management System=======" << endl;
     cout << "1. View all facilities" << endl;
     cout << "2. Search facility by ID" << endl;
+    cout << "3. Search facility by name" << endl;
+    cout << "4. Search facility by category" << endl;
     cout << "5. View campus graph" << endl;
     cout << "6. Display graph counts and degrees" << endl;
     cout << "7. Find reachable buildings (BFS)" << endl;
@@ -45,8 +47,11 @@ void print_menu()
     cout << "10. Search department" << endl;
     cout << "11. Display department hierarchy" << endl;
     cout << "12. Preorder traversal" << endl;
+    cout << "13. Postorder traversal" << endl;
+    cout << "14. Level-order traversal" << endl;
+    cout << "15. Department statistics" << endl;
+    cout << "16. Facility category report" << endl;
     cout << "17. Graph connectivity report" << endl;
-    cout << "18. Exit" << endl;
     cout << "0. Exit" << endl;
     cout << "Enter choice: ";
 }
@@ -230,6 +235,12 @@ int main(int argc, char* argv[])
         case 2:
             handle_search_facility(facilities);
             break;
+        case 3:
+            facilities.search_by_name(read_name("Enter facility name: "));
+            break;
+        case 4:
+            facilities.search_by_category(read_name("Enter facility category: "));
+            break;
         case 5:
             graph.displayGraph();
             break;
@@ -254,10 +265,21 @@ int main(int argc, char* argv[])
         case 12:
             departments.preorderTraversal();
             break;
+        case 13:
+            departments.postorderTraversal();
+            break;
+        case 14:
+            departments.levelOrderTraversal();
+            break;
+        case 15:
+            departments.displayStatistics();
+            break;
+        case 16:
+            facilities.category_report();
+            break;
         case 17:
             graph.connectivityReport();
             break;
-        case 18:
         case 0:
             cout << "Goodbye!" << endl;
             choice = 0;
