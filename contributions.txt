@@ -37,10 +37,10 @@ Adrian Ochoa
   GitHub:            
 
 Roshan Sharma
-  Components:
-  Tasks completed:
-  Testing/debugging:
-  GitHub:            
+  Components: Department Tree, postorder traversal, level-order traversal, and department statistics
+  Tasks completed: Implemented postorder and level-order traversals, department count, leaf count, tree height, and maximum children.
+  Testing/debugging: Tested sample data, empty trees, root-only trees, invalid records, missing files, and memory access errors. Fixed the missing-file load summary.
+  GitHub: Created the department-tree-final branch.
 --------------------------------------------------
 Individual Summaries
 --------------------------------------------------
@@ -55,3 +55,5 @@ I worked on the Campus Graph portion of the project. I created the CampusGraph c
 
 Roshan Sharma
 I worked on the Department Tree part. I created the DepartmentNode and DepartmentTree classes to organize univesity departments in a parent-child structure. I implemented functions to load, add, search, and display department using a general tree structure. I tested my code independently and through menu option 6-9. Finally, I pushed my code to GitHub.
+Milestone 2:
+I completed the Department Tree by implementing postorder traversal, level-order traversal, and department statistics. I tested different cases, including empty trees, invalid records, and missing files. I fixed the missing-file summary and used AddressSanitizer to check for memory access errors. All completed tests passed successfully.

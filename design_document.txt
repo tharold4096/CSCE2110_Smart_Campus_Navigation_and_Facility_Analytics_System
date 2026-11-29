@@ -9,6 +9,11 @@ The program loads buildings and connections from text files and checks for dups 
 Campus hash table
 We chose to use normalized input passed into a hash funtion, h = (h*31 + c) % capacity using the uppercase ID number. Each different bucket in this table is a vector, and a collision simply adds the number to it. This is know as chaining, and was decided that the extra memory cost was worth the ability to keep each different ID in the table. Detecting collision only occurs when a bucket already contains a facility, not during the first time, so the insert function always checks contains() first. 13 was chosen as a prime due to the 10 records, that still produce a real, testable collision. Past that number nothing breaks, entries and lookup just get longer as the vectors expand. 
 
+Department General Tree
 
+
+We chose a general tree to organize university departments using parent pointers and a vector of children. This allows each department to have multiple children without a fixed size. 
+Preorder and postorder traversals use recursion, while level-order traversal uses a queue. The tree also calculates the total departments, number of leaves, height, and maximum number of children.
+ The program rejects duplicate departments and invalid parents, handles missing or empty files, and uses a recursive destructor to release allocated memory.
 
 
