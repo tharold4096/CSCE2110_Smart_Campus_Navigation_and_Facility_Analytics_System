@@ -40,7 +40,7 @@ Roshan Sharma
   Components: Department Tree, postorder traversal, level-order traversal, and department statistics
   Tasks completed: Implemented postorder and level-order traversals, department count, leaf count, tree height, and maximum children.
   Testing/debugging: Tested sample data, empty trees, root-only trees, invalid records, missing files, and memory access errors. Fixed the missing-file load summary.
-  GitHub: Created the department-tree-final branch.
+  GitHub: Created the department-tree-final branch, committed and pushed the final Department Tree implementaion, and successfully merged PR #5 into main.
 --------------------------------------------------
 Individual Summaries
 --------------------------------------------------
