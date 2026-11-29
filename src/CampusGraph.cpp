@@ -6,6 +6,7 @@
 #include "FileUtils.h"
 #include <fstream>
 #include <iostream>
+#include <algorithm>
 
 
 namespace {
@@ -305,3 +306,148 @@ void CampusGraph::loadBuildings(const std::string& filename) {
 		print_load_summary(filename, accepted, rejected);
 
 }
+
+	/// MileStone 2 
+
+	void CampusGraph::shortestRoute(const std::string& start, const std::string& destination) const {
+		int startIndex = findBuilding(start);
+		int endIndex = findBuilding(destination);
+
+		// checking if starting building exists
+		if (startIndex == -1) {
+			std::cout << "Uknown starting building: " << start << "\n";
+			return;
+		}
+
+		//checking if destination exists 
+		if (endIndex == -1) {
+			std::cout << "Unknown destination: " << destination << "\n";
+			return;
+		}
+
+		// for starting and ending at the same building
+		if (startIndex == endIndex) {
+			std::cout << buildings[startIndex].name << "\n";
+			std::cout << "Number of connections: 0\n";
+			return;
+		}
+		// setting up BFS
+		std::queue<int> q;
+		std::vector<bool> visited(buildings.size(), false);
+		std::vector<int> parent(buildings.size(), -1);
+		q.push(startIndex);
+		visited[startIndex] = true;
+
+		//explore building with BFS
+		while (!q.empty()) {
+			int current = q.front();
+			q.pop();
+
+			if (current == endIndex) {
+				break;
+
+			}
+			for (int neighbor : buildings[current].neighbors) {
+				if (!visited[neighbor]) {
+					visited[neighbor] = true;
+					parent[neighbor] = current;
+					q.push(neighbor);
+				}
+			}
+		}
+
+		//checking if the route exists
+		if (!visited[endIndex]) {
+			std::cout << "No path exists between " << start << " and " << destination << "\n";
+			return;
+		}
+		// remaking shortest path
+		std::vector<int> path;
+		int current = endIndex;
+		while (current != -1) {
+			path.push_back(current);
+			current = parent[current];
+
+		}
+
+		std::reverse(path.begin(), path.end());
+
+		//display
+		for (int index : path) {
+			std::cout << buildings[index].name << "\n";
+		}
+			std::cout << "Number of connections: " << path.size() - 1 << "\n";
+		}
+
+
+
+		//displays graph connect info
+		void CampusGraph::connectivityReport() const {
+			std::cout << "Total buildings: " << buildings.size() << "\n";
+			std::cout << "Total connections: " << connectionCount << "\n";
+			if (buildings.empty()) {
+				std::cout << "No buildings available\n";
+				std::cout << "Connected components: 0\n";
+				return;
+			}
+
+		//find highest degree
+		size_t maxDegree = 0;
+		for (const Building& building : buildings) {
+			if (building.neighbors.size() > maxDegree) {
+				maxDegree = building.neighbors.size();
+			}
+		}
+
+
+		//display building with the highest degree
+		std::cout << "Highest degree (" << maxDegree << "): ";
+
+		for (const Building& building : buildings) {
+			if (building.neighbors.size() == maxDegree) {
+				std::cout << building.name << " ";
+			}
+		}
+		std::cout << "\n";
+		//find isolated buildings
+		std::cout << "isolated buildings: ";
+		bool foundIsolated = false;
+
+		for (const Building& building : buildings) {
+			if (building.neighbors.empty()) {
+				std::cout << building.name << " ";
+				foundIsolated = true;
+			}
+		}
+
+		if (!foundIsolated) {
+			std::cout << "none";
+		}
+		std::cout << "\n";
+
+		//Count connected components
+		std::vector<bool> visited(buildings.size(), false);
+		int components = 0;
+
+		for (size_t i = 0; i < buildings.size(); i++) {
+			if (!visited[i]) {
+				components++;
+				std::queue<int> q;
+				q.push(static_cast<int>(i));
+				visited[i] = true;
+
+				while (!q.empty()) {
+					int current = q.front();
+					q.pop();
+
+				for (int neighbor : buildings[current].neighbors) {
+					if (!visited[neighbor]) {
+						visited[neighbor] = true;
+						q.push(neighbor);
+					}
+				}
+			}
+		}
+	}
+	std::cout << "Connected components: " << components << "\n";
+	}

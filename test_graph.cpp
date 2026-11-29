@@ -32,7 +32,7 @@ int main() {
 	graph.bfsReachable("library");
 
 	//test an isolated building
-	std::cout << "\n---- BFS from Discovery ----\n";
+	std::cout << "\n---- BFS from iscovery ----\n";
 	graph.bfsReachable("Discovery");
 
 	// test for loading buildings from a file
@@ -50,15 +50,15 @@ int main() {
 	fileGraph.bfsReachable("Library");
 
 	//testing for BFS from an isolated buildin
-	std::cout << "\n--- BFS from Observatory ---\n";
+	std::cout << "\n--- BFS from observatory ---\n";
 	fileGraph.bfsReachable("Observatory");
 
 	// testing for BFS from a building that doesnt exist
-	std::cout << "\n---- BFS from Unknown Building ----\n";
+	std::cout << "\n---- BFS from unknown building ----\n";
 	fileGraph.bfsReachable("Fake Building");
 
 	// testing for BFS with lowercase input
-	std::cout << "\n---- BFS with Lowercase Name ----\n";
+	std::cout << "\n---- BFS with lowercase name ----\n";
 	fileGraph.bfsReachable("library");
 
 
@@ -78,6 +78,51 @@ int main() {
 	missingGraph.loadConnections("testdata/missing2.txt");
 	missingGraph.displayStatistics();
 
+
+
+	// milestone 2 shortest path testing
+	std::cout << "\n--- Shortest path Tests ---";
+	std::cout << "\nLibrary to engineering building\n";
+	fileGraph.shortestRoute("Library", "Engineering Building");
+
+	std::cout << "\nLibrary to Gym\n";
+	fileGraph.shortestRoute("Library", "Gym");
+
+	std::cout << "\nliibrary to Library\n";
+	fileGraph.shortestRoute("Library", "Library");
+
+	std::cout << "\nLibrary to Observatory\n";
+	fileGraph.shortestRoute("Library", "Observatory");
+
+	std::cout << "\nunknown starting building\n";
+	fileGraph.shortestRoute("Fake Building", "Library");
+
+	std::cout << "\nUnknown destination\n";
+	fileGraph.shortestRoute("Library", "Fake Building");
+
+	std::cout << "\nLowercase building names\n";
+	fileGraph.shortestRoute("library", "gym");
+
+	// testing short routes
+	std::cout << "\n--- Tie breaking test ---\n";
+	CampusGraph tieGraph;
+	tieGraph.loadBuildings("testdata/tie_break/buildings.txt");
+	tieGraph.loadConnections("testdata/tie_break/connections.txt");
+
+	tieGraph.shortestRoute("A", "D");
+
+	//testing graph connectivity report
+	std::cout << "\n--- Connectivity Report Tests ---\n";
+
+	std::cout << "\nOriginal campus graph\n";
+	fileGraph.connectivityReport();
+
+	std::cout << "\ntie breaking graph\n";
+	tieGraph.connectivityReport();
+
+	std::cout << "\nempty graph\n";
+	CampusGraph emptyGraph;
+	emptyGraph.connectivityReport();
 
 	return 0;
 }
