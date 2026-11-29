@@ -5,6 +5,7 @@
 #include <fstream>
 #include <iostream>
 #include <vector>
+#include <queue>
 
 using namespace std;
 
@@ -75,9 +76,10 @@ void DepartmentTree::loadFromFile(const string& filename) {
     ifstream file(filename);
 
     if (!file.is_open()) {
-        cerr << "Error: Cannot open " << filename << endl;
-        return;
-    }
+    cerr << "Error: Cannot open " << filename << endl;
+    print_load_summary(filename, 0, 0);
+    return;
+}
 
     string line;
     int lineNumber = 0;
@@ -202,4 +204,121 @@ void DepartmentTree::preorderTraversal() const {
     }
 
     preorderNode(root);
+}
+void DepartmentTree::postorderNode(DepartmentNode* node) const {
+    if (node == nullptr) return;
+
+    for (DepartmentNode* child : node->children) {
+        postorderNode(child);
+    }
+
+    cout << node->name << endl;
+}
+
+void DepartmentTree::postorderTraversal() const {
+    if (root == nullptr) {
+        cout << "Department tree is empty." << endl;
+        return;
+    }
+
+    postorderNode(root);
+}
+void DepartmentTree::levelOrderTraversal() const {
+    if (root == nullptr) {
+        cout << "Department tree is empty." << endl;
+        return;
+    }
+
+    queue<DepartmentNode*> q;
+    q.push(root);
+
+    while (!q.empty()) {
+        DepartmentNode* current = q.front();
+        q.pop();
+
+        cout << current->name << endl;
+
+        for (DepartmentNode* child : current->children) {
+            q.push(child);
+        }
+    }
+}
+int DepartmentTree::countDepartments(DepartmentNode* node) const {
+    if (node == nullptr) return 0;
+
+    int count = 1;
+
+    for (DepartmentNode* child : node->children) {
+        count += countDepartments(child);
+    }
+
+    return count;
+}
+
+int DepartmentTree::countLeaves(DepartmentNode* node) const {
+    if (node == nullptr) return 0;
+    if (node->children.empty()) return 1;
+
+    int count = 0;
+
+    for (DepartmentNode* child : node->children) {
+        count += countLeaves(child);
+    }
+
+    return count;
+}
+
+int DepartmentTree::treeHeight(DepartmentNode* node) const {
+    if (node == nullptr) return -1;
+
+    int height = 0;
+
+    for (DepartmentNode* child : node->children) {
+        int childHeight = treeHeight(child) + 1;
+
+        if (childHeight > height) {
+            height = childHeight;
+        }
+    }
+
+    return height;
+}
+
+int DepartmentTree::maxChildren(DepartmentNode* node) const {
+    if (node == nullptr) return 0;
+
+    int maximum = static_cast<int>(node->children.size());
+
+    for (DepartmentNode* child : node->children) {
+        int childMaximum = maxChildren(child);
+
+        if (childMaximum > maximum) {
+            maximum = childMaximum;
+        }
+    }
+
+    return maximum;
+}
+
+void DepartmentTree::displayStatistics() const {
+    if (root == nullptr) {
+        cout << "Department tree is empty." << endl;
+        cout << "Total departments: 0" << endl;
+        cout << "Number of leaves: 0" << endl;
+        cout << "Tree height: N/A" << endl;
+        cout << "Maximum number of children: 0" << endl;
+        return;
+    }
+
+    cout << "Total departments: "
+         << countDepartments(root) << endl;
+
+    cout << "Number of leaves: "
+         << countLeaves(root) << endl;
+
+    cout << "Tree height: "
+         << treeHeight(root) << endl;
+
+    cout << "Maximum number of children: "
+         << maxChildren(root) << endl;
 }

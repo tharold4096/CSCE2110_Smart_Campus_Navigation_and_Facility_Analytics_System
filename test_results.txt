@@ -85,3 +85,58 @@ Found: ID: F001 | Name: Main Reading Room | Building: Library | Category: Librar
 Found: ID: F019 | Name: Robotics Lab | Building: Engineering Building | Category: Computer Lab
 Not found: no facility with ID F024
 Result: PASS
+
+Test 12: Postorder Traversal
+Description: Visit child departments before their parents.
+Input: data/departments.txt
+Expected: Correct postorder sequence.
+Actual: All seven departments displayed in the correct order.
+Result: PASS
+
+Test 13: Level-order Traversal
+Description: Visit departments level by level using a queue.
+Input: data/departments.txt
+Expected: Departments displayed in level order.
+Actual: All seven departments displayed in the correct order.
+Result: PASS
+
+Test 14: Department Statistics
+Input: Sample department data
+Expected: 7 departments, 4 leaves, height 2, maximum children 2.
+Actual: All values matched.
+Result: PASS
+
+Test 15: Empty Tree
+Input: Tree without departments
+Expected: 0 departments, 0 leaves, height N/A, maximum children 0.
+Actual: All values matched.
+Result: PASS
+
+Test 16: Root-only Tree
+Input: University
+Expected: 1 department, 1 leaf, height 0, maximum children 0.
+Actual: All values matched.
+Result: PASS
+
+Test 17: Invalid Department Records
+Input: Duplicate names, invalid parents, empty fields, incorrect formatting, extra whitespace, and Windows line endings.
+Expected: 3 accepted and 4 rejected.
+Actual: Correct warnings and record counts displayed.
+Result: PASS
+
+Test 18: Empty Department File
+Expected: 0 accepted, 0 rejected, and empty tree.
+Actual: Results matched.
+Result: PASS
+
+Test 19: Missing Department File
+Expected: Error message without crashing.
+Actual: Error displayed and program continued.
+Result: PASS
+
+Test 20: Memory Management
+Description: Test using AddressSanitizer.
+Input: Sample department data
+Expected: No memory access errors.
+Actual: No memory access errors reported. Leak detection was not verified.
+Result: PASS

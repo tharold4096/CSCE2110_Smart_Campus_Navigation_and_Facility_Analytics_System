@@ -1,4 +1,3 @@
-
 #ifndef DEPARTMENT_TREE_H
 #define DEPARTMENT_TREE_H
 
@@ -15,6 +14,12 @@ private:
     void displayNode(DepartmentNode* node, int depth) const;
     void preorderNode(DepartmentNode* node) const;
     void deleteNode(DepartmentNode* node);
+
+    void postorderNode(DepartmentNode* node) const;
+    int countDepartments(DepartmentNode* node) const;
+    int countLeaves(DepartmentNode* node) const;
+    int treeHeight(DepartmentNode* node) const;
+    int maxChildren(DepartmentNode* node) const;
 
 public:
     DepartmentTree();
@@ -34,6 +39,9 @@ public:
     void searchDepartment(const std::string& name) const;
     void displayHierarchy() const;
     void preorderTraversal() const;
+    void postorderTraversal() const;
+    void levelOrderTraversal() const;
+    void displayStatistics() const;
 };
 
 #endif
