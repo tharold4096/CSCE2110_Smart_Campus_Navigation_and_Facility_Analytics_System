@@ -31,10 +31,10 @@ Tobias Harold
   GitHub: Merged PR3-4 for menu and then also facility searching and category reporting. 
 
 Adrian Ochoa
-  Components:
-  Tasks completed:
-  Testing/debugging:
-  GitHub:            
+  Components: CampusGraph, shortest path (BFS), graph connectivity report, and main menu integration.
+  Tasks completed:  Implemented BFS to find the shortest path between buildings. Added the graph connectivity report to display highest degree buildings, isolated buildings, and connected components
+  Testing/debugging: Tested shortest paths, equally short routes, disconnected buildings, invalid building names, empty graphs, and connectivity reports. Verified menu options 8 and 17.
+  GitHub:Created the campus-shortest-path branch, committed and pushed my code and tests, and merged the latest changes from main into my branch.
 
 Roshan Sharma
   Components: Department Tree, postorder traversal, level-order traversal, and department statistics
